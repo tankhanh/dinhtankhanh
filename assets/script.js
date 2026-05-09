@@ -26,8 +26,10 @@ const translations = {
     "work-desc": "Độ hoàn thiện của dự án có thể khác nhau, tùy vào độ khó và thời gian.",
     "btn-view-projects": "Xem thêm dự án trên GitHub",
 
-    "project-tag1": "Hệ thống vận chuyển • Web App",
+    "project-tag1": "Hệ thống bưu điện • Web App",
     "project-desc1": "Hệ thống quản lý và theo dõi đơn hàng cho bưu cục. Giao diện hiện đại, tối ưu quy trình vận chuyển và hỗ trợ khách hàng hiệu quả.",
+    "project-tag2": "Hệ thống chành xe • Web App",
+    "project-desc2": "Nền tảng quản lý chành xe, giúp doanh nghiệp vận tải tối ưu hóa lộ trình, theo dõi đơn hàng và cải thiện hiệu suất giao hàng.",
 
     // Skills
     "skills-eyebrow": "Công nghệ",
@@ -79,8 +81,10 @@ const translations = {
     "work-desc": "The level of completion may vary depending on the complexity and time constraints.",
     "btn-view-projects": "View more projects on GitHub",
 
-    "project-tag1": "Logistics • Web App",
+    "project-tag1": "AP POST • Web App",
     "project-desc1": "Order management and tracking system for post offices.",
+    "project-tag2": "AP CHANHXE • Web App",
+    "project-desc2": "Shipping management platform, helping businesses optimize logistics, track orders, and improve delivery efficiency.",
 
     // Skills
     "skills-eyebrow": "Technologies",
