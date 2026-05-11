@@ -5,6 +5,8 @@ const translations = {
     "title": "Đinh Tấn Khanh | Lập trình viên Fullstack",
     "nav-brand": "Đinh Tấn Khanh",
     "nav-brand-sub": "Lập trình viên Fullstack",
+    'btn-view-demo': "Xem demo",
+    'btn-view-demo-on-github': "Xem demo trên GitHub",
 
     // Navigation
     "nav-home": "Trang chủ",
@@ -30,6 +32,8 @@ const translations = {
     "project-desc1": "Hệ thống quản lý và theo dõi đơn hàng cho bưu cục. Giao diện hiện đại, tối ưu quy trình vận chuyển và hỗ trợ khách hàng hiệu quả.",
     "project-tag2": "Hệ thống chành xe • Web App",
     "project-desc2": "Nền tảng quản lý chành xe, giúp doanh nghiệp vận tải tối ưu hóa lộ trình, theo dõi đơn hàng và cải thiện hiệu suất giao hàng.",
+    'project-tag3': "Hệ thống giáo dục • Web App",
+    "project-desc3": "Nền tảng học tập tương tác cho trẻ em, cung cấp các trò chơi và bài tập giáo dục thú vị.",
 
     // Skills
     "skills-eyebrow": "Công nghệ",
@@ -60,6 +64,8 @@ const translations = {
     "title": "Tan Khanh Dinh | Fullstack Developer",
     "nav-brand": "Tan Khanh Dinh",
     "nav-brand-sub": "Fullstack Developer",
+    'btn-view-demo': "View demo",
+    'btn-view-demo-on-github': "View demo on GitHub",
 
     // Navigation
     "nav-home": "Home",
@@ -85,6 +91,8 @@ const translations = {
     "project-desc1": "Order management and tracking system for post offices.",
     "project-tag2": "AP CHANHXE • Web App",
     "project-desc2": "Shipping management platform, helping businesses optimize logistics, track orders, and improve delivery efficiency.",
+    "project-tag3": "KIDS ZONE • Web App",
+    "project-desc3": "Interactive learning platform for children, providing engaging games and educational exercises.",
 
     // Skills
     "skills-eyebrow": "Technologies",
