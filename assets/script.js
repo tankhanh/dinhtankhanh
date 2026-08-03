@@ -13,6 +13,8 @@ const translations = {
     "nav-work": "Dự án thực tế",
     "nav-stack": "Công nghệ",
     "nav-process": "Quy trình phát triển",
+    "nav-contact": "Liên hệ",
+    "skip-content": "Đi tới nội dung chính",
 
     // Hero
     "hero-eyebrow": "Xin chào, tôi là",
@@ -35,7 +37,7 @@ const translations = {
     'project-tag3': "Hệ thống giáo dục • Web App",
     "project-desc3": "Nền tảng học tập tương tác cho trẻ em, cung cấp các trò chơi và bài tập giáo dục thú vị.",
     "project-tag4": "Hệ thống quản lý đồ dùng gia đình • Web App",
-    "project-desc4": "Hệ thống quản lý nội bộ cho doanh nghiệp, giúp tối ưu hóa quy trình làm việc và tăng hiệu quả quản lý.",
+    "project-desc4": "Nền tảng quản lý đồ dùng gia đình, giúp người dùng dễ dàng theo dõi và quản lý các thiết bị trong nhà.",
 
     // Skills
     "skills-eyebrow": "Công nghệ",
@@ -58,7 +60,8 @@ const translations = {
     "contact-phone": "Điện thoại / Zalo",
     "contact-location": "TP. Hồ Chí Minh",
     "contact-country": "Việt Nam",
-    "contact-locations": "Lập trình viên fullstack • TP. Hồ Chí Minh"
+    "contact-locations": "Lập trình viên fullstack • TP. Hồ Chí Minh",
+    "contact-social": "Hoặc kết nối qua"
   },
 
   en: {
@@ -74,6 +77,8 @@ const translations = {
     "nav-work": "Projects",
     "nav-stack": "Technologies",
     "nav-process": "Process",
+    "nav-contact": "Contact",
+    "skip-content": "Skip to main content",
 
     // Hero
     "hero-eyebrow": "Hello, my name is",
@@ -119,19 +124,27 @@ const translations = {
     "contact-phone": "Phone / Zalo",
     "contact-location": "Ho Chi Minh City",
     "contact-country": "Vietnam",
-    "contact-locations": "Fullstack Developer • Ho Chi Minh City"
+    "contact-locations": "Fullstack Developer • Ho Chi Minh City",
+    "contact-social": "Or connect via"
   }
 };
 
 // ====================== LANGUAGE SWITCHER ======================
 function switchLanguage(lang) {
+  if (!translations[lang]) return;
+
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-lang]').forEach(el => {
     const key = el.getAttribute('data-lang');
-    if (translations[lang] && translations[lang][key]) {
+    if (translations[lang][key]) {
       el.textContent = translations[lang][key];
     }
   });
+  try {
+    localStorage.setItem('portfolio-language', lang);
+  } catch {
+    // The site still works when storage is disabled by the browser.
+  }
 }
 
 // ====================== MAIN INITIALIZATION + ANIMATIONS ======================
@@ -139,43 +152,106 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Language Buttons
   const langButtons = document.querySelectorAll('.lang-btn');
+  let savedLanguage = 'vi';
+  try {
+    savedLanguage = localStorage.getItem('portfolio-language') || 'vi';
+  } catch {
+    // Use Vietnamese when storage is unavailable.
+  }
+  const initialLanguage = translations[savedLanguage] ? savedLanguage : 'vi';
+
+  switchLanguage(initialLanguage);
   langButtons.forEach(btn => {
+    const isActive = btn.dataset.lang === initialLanguage;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+
     btn.addEventListener('click', () => {
-      langButtons.forEach(b => b.classList.remove('active'));
+      langButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
       switchLanguage(btn.dataset.lang);
     });
   });
 
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile navigation and active section
+  const mainNav = document.getElementById('mainNav');
+  const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+  if (mainNav && window.bootstrap) {
+    mainNav.addEventListener('show.bs.collapse', () => document.body.classList.add('nav-open'));
+    mainNav.addEventListener('hidden.bs.collapse', () => document.body.classList.remove('nav-open'));
+
+    navLinks.forEach(link => link.addEventListener('click', () => {
+      if (mainNav.classList.contains('show')) {
+        window.bootstrap.Collapse.getOrCreateInstance(mainNav).hide();
+      }
+    }));
+  }
+
+  const sections = [...navLinks]
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window) {
+    const navigationObserver = new IntersectionObserver((entries) => {
+      const visibleSection = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visibleSection) return;
+      navLinks.forEach(link => {
+        const isCurrent = link.getAttribute('href') === `#${visibleSection.target.id}`;
+        link.classList.toggle('active', isCurrent);
+        if (isCurrent) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, 0.25, 0.5] });
+
+    sections.forEach(section => navigationObserver.observe(section));
+  }
+
   // Reveal Animation
   const revealItems = document.querySelectorAll(".reveal");
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealItems.forEach(item => item.classList.add('visible'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
 
-  revealItems.forEach((item, i) => {
-    item.style.transitionDelay = `${Math.min(i * 70, 400)}ms`;
-    revealObserver.observe(item);
-  });
+    revealItems.forEach((item, i) => {
+      item.style.transitionDelay = `${Math.min(i * 70, 400)}ms`;
+      revealObserver.observe(item);
+    });
+  }
 
   // Typing Effect
   const heroTitle = document.getElementById('heroTitle');
-  if (heroTitle) {
+  if (heroTitle && !reduceMotion) {
     setTimeout(() => heroTitle.style.animationPlayState = 'running', 400);
   }
 
   // Project 3D Tilt
-  document.querySelectorAll('.project-card').forEach(card => {
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMotion) document.querySelectorAll('.project-card').forEach(card => {
+    let tiltFrame;
     card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(1200px) rotateX(${y * -20}deg) rotateY(${x * 25}deg)`;
+      cancelAnimationFrame(tiltFrame);
+      tiltFrame = requestAnimationFrame(() => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1200px) rotateX(${y * -20}deg) rotateY(${x * 25}deg)`;
+      });
     });
     card.addEventListener('mouseleave', () => {
       card.style.transform = 'perspective(1200px) rotateX(0) rotateY(0)';
@@ -183,34 +259,34 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Skill Ring Animation
-  const skillObserver = new IntersectionObserver((entries) => {
-    if (entries[0].isIntersecting) {
-      document.querySelectorAll('.skill-ring circle:last-child').forEach((c, i) => {
-        setTimeout(() => c.style.strokeDashoffset = '45', i * 180);
-      });
-      skillObserver.unobserve(entries[0].target);
-    }
-  }, { threshold: 0.6 });
+  const skillsSection = document.getElementById('skills');
+  if (skillsSection && !reduceMotion && 'IntersectionObserver' in window) {
+    const skillObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        document.querySelectorAll('.skill-ring circle:last-child').forEach((c, i) => {
+          setTimeout(() => c.style.strokeDashoffset = '45', i * 180);
+        });
+        skillObserver.unobserve(entries[0].target);
+      }
+    }, { threshold: 0.6 });
 
-  if (document.getElementById('skills')) skillObserver.observe(document.getElementById('skills'));
+    skillObserver.observe(skillsSection);
+  } else {
+    document.querySelectorAll('.skill-ring circle:last-child').forEach(c => c.style.strokeDashoffset = '45');
+  }
 
   // Cursor Glow
   const cursorGlow = document.querySelector(".cursor-glow");
-  document.addEventListener("mousemove", (e) => {
-    if (cursorGlow) cursorGlow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+  let cursorFrame;
+  if (!reduceMotion) document.addEventListener("mousemove", (e) => {
+    if (!cursorGlow) return;
+    cancelAnimationFrame(cursorFrame);
+    cursorFrame = requestAnimationFrame(() => {
+      cursorGlow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+    });
   });
 
-  // Contact Form
-  const contactForm = document.getElementById('contactForm');
-  if (contactForm) {
-    contactForm.addEventListener('submit', function () {
-      const btn = this.querySelector('button');
-      btn.disabled = true;
-      btn.innerHTML = `<i class="bi bi-hourglass"></i> Đang gửi...`;
-      setTimeout(() => {
-        btn.innerHTML = `<i class="bi bi-check-circle-fill"></i> Gửi thành công!`;
-        btn.style.background = 'linear-gradient(135deg, #34d399, #10b981)';
-      }, 1500);
-    });
-  }
+  const year = document.getElementById('currentYear');
+  if (year) year.textContent = new Date().getFullYear();
+
 });

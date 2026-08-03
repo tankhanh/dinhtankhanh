@@ -5,17 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Dinh Tan Khanh - Fullstack Developer chuyên xây dựng web applications nhanh, đẹp và đáng tin cậy."
+      content="Portfolio của Đinh Tấn Khanh, lập trình viên Fullstack tại TP. Hồ Chí Minh chuyên xây dựng ứng dụng web nhanh, đẹp và đáng tin cậy."
     />
     <meta name="author" content="Dinh Tan Khanh" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#05070d" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:title" content="Dinh Tan Khanh | Fullstack Developer" />
     <meta
       property="og:description"
       content="Product-minded fullstack developer từ TP.HCM"
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Dinh Tan Khanh | Fullstack Developer" />
+    <meta
+      name="twitter:description"
+      content="Portfolio của lập trình viên Fullstack Đinh Tấn Khanh tại TP.HCM."
+    />
     <title data-lang="title">Đinh Tấn Khanh | Lập trình viên Fullstack</title>
 
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
@@ -25,19 +38,23 @@
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     />
     <link rel="stylesheet" href="./assets/css/style.css" />
-    <link rel="icon" href="./assets/images/IMG_5534.JPG" type="image/jpeg" />
+    <link rel="icon" href="./assets/images/favicon.jpg" type="image/jpeg" />
+    <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
   </head>
   <body>
+    <a class="skip-link" href="#main-content" data-lang="skip-content">Đi tới nội dung chính</a>
     <div class="cursor-glow" aria-hidden="true"></div>
     <div class="page-noise" aria-hidden="true"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg fixed-top portfolio-nav">
       <div class="container-fluid px-3 px-lg-5">
-        <a class="navbar-brand brand-mark" href="/">
+        <a class="navbar-brand brand-mark" href="#home">
           <img
-            src="./assets/images/IMG_5534.JPG"
+            src="./assets/images/avatar.jpg"
             alt="Đinh Tấn Khanh"
+            width="50"
+            height="50"
             style="
               width: 50px;
               height: 50px;
@@ -56,6 +73,9 @@
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Mở menu điều hướng"
         >
           <span class="navbar-toggler-icon"></span>
         </button>
@@ -86,22 +106,30 @@
                 <span data-lang="nav-process">Quy trình phát triển</span></a
               >
             </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact"
+                ><i class="bi bi-envelope"></i>
+                <span data-lang="nav-contact">Liên hệ</span></a
+              >
+            </li>
           </ul>
 
           <div class="nav-socials d-flex align-items-center gap-2">
-            <a href="https://github.com/tankhanh" target="_blank" rel="noopener"
+            <a href="https://github.com/tankhanh" target="_blank" rel="noopener" aria-label="GitHub của Đinh Tấn Khanh"
               ><i class="bi bi-github"></i
             ></a>
             <a
               href="https://www.linkedin.com/in/dinhtankhanh/"
               target="_blank"
               rel="noopener"
+              aria-label="LinkedIn của Đinh Tấn Khanh"
               ><i class="bi bi-linkedin"></i
             ></a>
             <a
               href="https://www.facebook.com/norsmither"
               target="_blank"
               rel="noopener"
+              aria-label="Facebook của Đinh Tấn Khanh"
               ><i class="bi bi-facebook"></i
             ></a>
 
@@ -124,7 +152,7 @@
       </div>
     </nav>
 
-    <main>
+    <main id="main-content">
       <!-- HERO -->
       <section id="home" class="hero-section">
         <div class="hero-bg" aria-hidden="true"></div>
@@ -210,20 +238,16 @@
           <div class="row g-4">
             <!-- Project 1 -->
             <div class="col-lg-4 col-md-6 reveal">
-              <a
-                href="https://ap-post.vercel.app/"
-                target="_blank"
-                rel="noopener"
-                class="text-decoration-none"
-              >
-                <article class="project-card h-100">
+              <article class="project-card h-100">
                   <div
                     class="project-card-inner position-relative overflow-hidden"
                   >
                     <img
-                      src="./assets/images/screenshot_1778048191.png"
+                      src="./assets/images/ap-post.jpg"
                       alt="AP POST"
                       loading="lazy"
+                      width="1906"
+                      height="603"
                       class="project-img"
                     />
                   </div>
@@ -240,25 +264,19 @@
                     <a
                       href="https://ap-post.vercel.app/"
                       target="_blank"
-                      class="btn btn-sm btn-outline-light mt-3"
-                      data-lang="btn-view-demo"
+                      rel="noopener"
+                      class="btn btn-sm btn-outline-light mt-3 stretched-link"
                     >
-                      Xem demo <i class="bi bi-arrow-right"></i>
+                      <span data-lang="btn-view-demo">Xem demo</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                   </div>
-                </article>
-              </a>
+              </article>
             </div>
 
             <!-- Project 2 -->
             <div class="col-lg-4 col-md-6 reveal">
-              <a
-                href="https://github.com/tankhanh/appchanhxe"
-                target="_blank"
-                rel="noopener"
-                class="text-decoration-none"
-              >
-                <article class="project-card h-100">
+              <article class="project-card h-100">
                   <div
                     class="project-card-inner position-relative overflow-hidden"
                   >
@@ -266,6 +284,8 @@
                       src="./assets/images/Screenshot 2026-05-09 224942.png"
                       alt="Hệ thống chành xe"
                       loading="lazy"
+                      width="1919"
+                      height="1033"
                       class="project-img"
                     />
                   </div>
@@ -282,32 +302,28 @@
                     <a
                       href="https://github.com/tankhanh/appchanhxe"
                       target="_blank"
-                      class="btn btn-sm btn-outline-light mt-3"
-                      data-lang="btn-view-demo-on-github"
+                      rel="noopener"
+                      class="btn btn-sm btn-outline-light mt-3 stretched-link"
                     >
-                      Xem dự án github <i class="bi bi-arrow-right"></i>
+                      <span data-lang="btn-view-demo-on-github">Xem dự án trên GitHub</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                   </div>
-                </article>
-              </a>
+              </article>
             </div>
 
             <!-- Project 3 -->
             <div class="col-lg-4 col-md-6 reveal">
-              <a
-                href="https://github.com/tankhanh/kids_zone"
-                target="_blank"
-                rel="noopener"
-                class="text-decoration-none"
-              >
-                <article class="project-card h-100">
+              <article class="project-card h-100">
                   <div
                     class="project-card-inner position-relative overflow-hidden"
                   >
                     <img
-                      src="./assets/images/Screenshot 2026-05-11 074644.png"
+                      src="./assets/images/kids-zone.jpg"
                       alt="Kids Zone"
                       loading="lazy"
+                      width="1905"
+                      height="680"
                       class="project-img"
                     />
                   </div>
@@ -323,32 +339,28 @@
                     <a
                       href="https://github.com/tankhanh/kids_zone"
                       target="_blank"
-                      class="btn btn-sm btn-outline-light mt-3"
-                      data-lang="btn-view-demo-on-github"
+                      rel="noopener"
+                      class="btn btn-sm btn-outline-light mt-3 stretched-link"
                     >
-                      Xem dự án github <i class="bi bi-arrow-right"></i>
+                      <span data-lang="btn-view-demo-on-github">Xem dự án trên GitHub</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                   </div>
-                </article>
-              </a>
+              </article>
             </div>
 
             <!-- Project 4 -->
             <div class="col-lg-4 col-md-6 reveal">
-              <a
-                href="https://nho-do.vercel.app"
-                target="_blank"
-                rel="noopener"
-                class="text-decoration-none"
-              >
-                <article class="project-card h-100">
+              <article class="project-card h-100">
                   <div
                     class="project-card-inner position-relative overflow-hidden"
                   >
                     <img
-                      src="./assets/images/nhodo.png"
+                      src="./assets/images/nho-do.jpg"
                       alt="NHO-DO"
                       loading="lazy"
+                      width="1903"
+                      height="506"
                       class="project-img"
                     />
                   </div>
@@ -363,14 +375,14 @@
                     <a
                       href="https://nho-do.vercel.app"
                       target="_blank"
-                      class="btn btn-sm btn-outline-light mt-3"
-                      data-lang="btn-view-demo"
+                      rel="noopener"
+                      class="btn btn-sm btn-outline-light mt-3 stretched-link"
                     >
-                      Xem demo <i class="bi bi-arrow-right"></i>
+                      <span data-lang="btn-view-demo">Xem demo</span>
+                      <i class="bi bi-arrow-right" aria-hidden="true"></i>
                     </a>
                   </div>
-                </article>
-              </a>
+              </article>
             </div>
           </div>
 
@@ -378,6 +390,7 @@
             <a
               href="https://github.com/tankhanh"
               target="_blank"
+              rel="noopener"
               class="btn btn-outline-light btn-machined"
             >
               <i class="bi bi-github"></i>
@@ -620,23 +633,29 @@
             </div>
 
             <!-- Social -->
-            <p class="mb-3 text-muted">Hoặc kết nối qua</p>
+            <p class="mb-3 text-muted" data-lang="contact-social">Hoặc kết nối qua</p>
             <div class="d-flex justify-content-center gap-4 fs-1 mb-5">
               <a
                 href="https://github.com/tankhanh"
                 target="_blank"
+                rel="noopener"
+                aria-label="GitHub của Đinh Tấn Khanh"
                 class="social-big"
                 ><i class="bi bi-github"></i
               ></a>
               <a
                 href="https://www.linkedin.com/in/dinhtankhanh/"
                 target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn của Đinh Tấn Khanh"
                 class="social-big"
                 ><i class="bi bi-linkedin"></i
               ></a>
               <a
                 href="https://www.facebook.com/norsmither"
                 target="_blank"
+                rel="noopener"
+                aria-label="Facebook của Đinh Tấn Khanh"
                 class="social-big"
                 ><i class="bi bi-facebook"></i
               ></a>
@@ -645,6 +664,7 @@
             <a
               href="./assets/cv/dinhtankhanh_fresher_fullstack.pdf"
               target="_blank"
+              rel="noopener"
               class="btn btn-machined btn-solid btn-light px-5 py-3"
             >
               <i class="bi bi-download"></i>
@@ -664,6 +684,7 @@
             <p data-lang="contact-locations">
               Lập trình viên fullstack • TP. Hồ Chí Minh
             </p>
+            <small>© <span id="currentYear">2026</span> Đinh Tấn Khanh</small>
           </div>
           <div class="col-lg-6 text-lg-end">
             <a
@@ -680,7 +701,7 @@
       </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/script.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script defer src="./assets/script.js"></script>
   </body>
 </html>
